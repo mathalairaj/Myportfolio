@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeachDesk – Portfolio & Planner</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Fraunces (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Lucide icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================
+       SIDEBAR NAVIGATION
+  ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">TeachDesk</span>
+    </div>
+
+    <!-- Navigation links -->
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i data-lucide="layout-dashboard"></i> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="todo">
+        <i data-lucide="check-square"></i> To-Do List
+      </a>
+      <a href="#" class="nav-item" data-page="portfolio">
+        <i data-lucide="award"></i> Portfolio
+      </a>
+      <a href="#" class="nav-item" data-page="lessons">
+        <i data-lucide="book-open"></i> Lesson Planner
+      </a>
+      <a href="#" class="nav-item" data-page="notes">
+        <i data-lucide="pencil-line"></i> Notes
+      </a>
+    </nav>
+
+    <!-- Teacher profile section at the bottom of sidebar -->
+    <div class="sidebar-profile">
+      <div class="profile-avatar" id="profileAvatar">T</div>
+      <div class="profile-info">
+        <span class="profile-name" id="profileName">Teacher</span>
+        <span class="profile-role">Educator</span>
+      </div>
+      <button class="edit-profile-btn" id="editProfileBtn" title="Edit Profile">
+        <i data-lucide="settings"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile hamburger menu -->
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <i data-lucide="menu"></i>
+  </button>
+
+  <!-- ============================================================
+       MAIN CONTENT AREA
+  ============================================================ -->
+  <main class="main-content">
+
+    <!-- ── PAGE: DASHBOARD ──────────────────────────────────── -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Good <span id="greeting-time">Morning</span> ☀️</h1>
+          <p class="page-subtitle" id="todayDate">Loading date…</p>
+        </div>
+      </div>
+
+      <!-- Stat cards row -->
+      <div class="stats-grid">
+        <div class="stat-card accent-teal">
+          <div class="stat-icon"><i data-lucide="check-circle-2"></i></div>
+          <div class="stat-body">
+            <span class="stat-number" id="stat-done">0</span>
+            <span class="stat-label">Tasks Done</span>
+          </div>
+        </div>
+        <div class="stat-card accent-amber">
+          <div class="stat-icon"><i data-lucide="clock"></i></div>
+          <div class="stat-body">
+            <span class="stat-number" id="stat-pending">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+        <div class="stat-card accent-rose">
+          <div class="stat-icon"><i data-lucide="book-open"></i></div>
+          <div class="stat-body">
+            <span class="stat-number" id="stat-lessons">0</span>
+            <span class="stat-label">Lessons</span>
+          </div>
+        </div>
+        <div class="stat-card accent-violet">
+          <div class="stat-icon"><i data-lucide="star"></i></div>
+          <div class="stat-body">
+            <span class="stat-number" id="stat-achievements">0</span>
+            <span class="stat-label">Achievements</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-title">Task Completion Progress</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill" style="width:0%"></div>
+        </div>
+        <p class="progress-hint" id="progressHint">Add tasks to start tracking your progress!</p>
+      </div>
+
+      <!-- Two-column: upcoming tasks + upcoming lessons -->
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <h3 class="dash-card-title"><i data-lucide="list-todo"></i> Upcoming Tasks</h3>
+          <ul class="dash-list" id="dashTodoList">
+            <li class="empty-state">No pending tasks 🎉</li>
+          </ul>
+        </div>
+        <div class="dash-card">
+          <h3 class="dash-card-title"><i data-lucide="calendar"></i> Upcoming Lessons</h3>
+          <ul class="dash-list" id="dashLessonList">
+            <li class="empty-state">No lessons planned yet</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PAGE: TO-DO LIST ──────────────────────────────────── -->
+    <section class="page" id="page-todo">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">To-Do List</h1>
+          <p class="page-subtitle">Manage your daily academic tasks</p>
+        </div>
+      </div>
+
+      <!-- Add task form -->
+      <div class="form-card">
+        <h3 class="form-title">Add New Task</h3>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="todoInput">Task Description</label>
+            <input type="text" id="todoInput" placeholder="e.g. Grade Math papers…" />
+          </div>
+          <div class="form-group">
+            <label for="todoDate">Due Date</label>
+            <input type="date" id="todoDate" />
+          </div>
+          <div class="form-group">
+            <label for="todoPriority">Priority</label>
+            <select id="todoPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" id="addTodoBtn">
+          <i data-lucide="plus"></i> Add Task
+        </button>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="pending">Pending</button>
+        <button class="filter-tab" data-filter="completed">Completed</button>
+        <button class="filter-tab" data-filter="high">🔴 High</button>
+        <button class="filter-tab" data-filter="medium">🟡 Medium</button>
+        <button class="filter-tab" data-filter="low">🟢 Low</button>
+      </div>
+
+      <!-- Task list -->
+      <div id="todoList" class="task-list">
+        <!-- Tasks rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ── PAGE: PORTFOLIO ───────────────────────────────────── -->
+    <section class="page" id="page-portfolio">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">My Portfolio</h1>
+          <p class="page-subtitle">Showcase your achievements, certifications &amp; projects</p>
+        </div>
+      </div>
+
+      <!-- Portfolio tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-ptab="achievements">Achievements</button>
+        <button class="filter-tab" data-ptab="certifications">Certifications</button>
+        <button class="filter-tab" data-ptab="projects">Projects</button>
+      </div>
+
+      <!-- Add portfolio item form -->
+      <div class="form-card">
+        <h3 class="form-title" id="portfolioFormTitle">Add Achievement</h3>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="portfolioTitle">Title</label>
+            <input type="text" id="portfolioTitle" placeholder="e.g. Best Teacher Award 2024" />
+          </div>
+          <div class="form-group full-width">
+            <label for="portfolioDesc">Description</label>
+            <textarea id="portfolioDesc" rows="2" placeholder="Brief description…"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="portfolioDate">Date</label>
+            <input type="date" id="portfolioDate" />
+          </div>
+          <div class="form-group">
+            <label for="portfolioOrg">Organization / Issuer</label>
+            <input type="text" id="portfolioOrg" placeholder="e.g. Ministry of Education" />
+          </div>
+        </div>
+        <button class="btn-primary" id="addPortfolioBtn">
+          <i data-lucide="plus"></i> Add Item
+        </button>
+      </div>
+
+      <!-- Portfolio items grid -->
+      <div id="portfolioGrid" class="portfolio-grid">
+        <!-- Cards rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ── PAGE: LESSON PLANNER ──────────────────────────────── -->
+    <section class="page" id="page-lessons">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Lesson Planner</h1>
+          <p class="page-subtitle">Organise your classes and lesson topics</p>
+        </div>
+      </div>
+
+      <!-- Add lesson form -->
+      <div class="form-card">
+        <h3 class="form-title">Plan a New Lesson</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="lessonSubject">Subject</label>
+            <input type="text" id="lessonSubject" placeholder="e.g. Mathematics" />
+          </div>
+          <div class="form-group">
+            <label for="lessonTopic">Topic</label>
+            <input type="text" id="lessonTopic" placeholder="e.g. Quadratic Equations" />
+          </div>
+          <div class="form-group">
+            <label for="lessonDate">Date</label>
+            <input type="date" id="lessonDate" />
+          </div>
+          <div class="form-group">
+            <label for="lessonClass">Class / Grade</label>
+            <input type="text" id="lessonClass" placeholder="e.g. Grade 10A" />
+          </div>
+          <div class="form-group full-width">
+            <label for="lessonObjective">Learning Objective</label>
+            <textarea id="lessonObjective" rows="2" placeholder="Students will be able to…"></textarea>
+          </div>
+        </div>
+        <button class="btn-primary" id="addLessonBtn">
+          <i data-lucide="plus"></i> Add Lesson
+        </button>
+      </div>
+
+      <!-- Lessons list -->
+      <div id="lessonList" class="lesson-list">
+        <!-- Lessons rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ── PAGE: NOTES ───────────────────────────────────────── -->
+    <section class="page" id="page-notes">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Teaching Notes</h1>
+          <p class="page-subtitle">Capture ideas, reminders, and reflections</p>
+        </div>
+      </div>
+
+      <!-- Add note form -->
+      <div class="form-card">
+        <h3 class="form-title">New Note</h3>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="noteTitle">Note Title</label>
+            <input type="text" id="noteTitle" placeholder="e.g. Differentiation strategies…" />
+          </div>
+          <div class="form-group full-width">
+            <label for="noteContent">Content</label>
+            <textarea id="noteContent" rows="4" placeholder="Write your thoughts here…"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="noteTag">Tag / Category</label>
+            <input type="text" id="noteTag" placeholder="e.g. Pedagogy" />
+          </div>
+          <div class="form-group">
+            <label for="noteColor">Card Colour</label>
+            <select id="noteColor">
+              <option value="yellow">Warm Yellow</option>
+              <option value="teal">Cool Teal</option>
+              <option value="rose">Soft Rose</option>
+              <option value="violet">Muted Violet</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" id="addNoteBtn">
+          <i data-lucide="plus"></i> Save Note
+        </button>
+      </div>
+
+      <!-- Notes masonry grid -->
+      <div id="notesGrid" class="notes-grid">
+        <!-- Notes rendered by JS -->
+      </div>
+    </section>
+
+  </main><!-- end .main-content -->
+
+  <!-- ============================================================
+       MODALS
+  ============================================================ -->
+
+  <!-- Edit Task Modal -->
+  <div class="modal-overlay" id="editTodoModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Task</h3>
+        <button class="modal-close" data-close="editTodoModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Task</label>
+          <input type="text" id="editTodoText" />
+        </div>
+        <div class="form-group">
+          <label>Due Date</label>
+          <input type="date" id="editTodoDate" />
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="editTodoPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-close="editTodoModal">Cancel</button>
+        <button class="btn-primary" id="saveEditTodoBtn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="modal-close" data-close="profileModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Your Name</label>
+          <input type="text" id="profileNameInput" placeholder="e.g. Ms. Sarah Ahmed" />
+        </div>
+        <div class="form-group full-width">
+          <label>Subject / Role</label>
+          <input type="text" id="profileRoleInput" placeholder="e.g. Mathematics Teacher" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-close="profileModal">Cancel</button>
+        <button class="btn-primary" id="saveProfileBtn">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
